@@ -1,0 +1,84 @@
+@font-face { font-family: Caprasimo; src: url(caprasimo.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --rot: #D63A5C;
+  --rosa: #FFC9D1;
+  --hell: #FFF1F2;
+  --beere: #5A1230;
+  --leise: #8C4A60;
+  --oben: env(safe-area-inset-top, 0px);
+  --unten: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--hell); -webkit-text-size-adjust: 100%; }
+body { color: var(--beere); font: 17px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+h1, h2 { font-family: Caprasimo, Georgia, serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--beere); outline-offset: 3px; }
+main { max-width: 640px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(32px + var(--unten)); }
+
+/* Markise: Streifen mit rundem Saum */
+.markise {
+  height: calc(76px + var(--oben));
+  background: repeating-linear-gradient(90deg, var(--rot) 0 10%, #fff 10% 20%);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 18px) no-repeat,
+                radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, transparent) bottom left / 10% 18.5px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 18px) no-repeat,
+        radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, transparent) bottom left / 10% 18.5px repeat-x;
+}
+.schatten { filter: drop-shadow(0 4px 0 rgba(90, 18, 48, .14)); }
+
+/* Hauptmenü */
+.kopf { display: flex; align-items: center; gap: 14px; padding: 18px 20px 22px; }
+.kopf img { width: 76px; height: 76px; flex: none; }
+.kopf h1 { font-size: 32px; color: var(--rot); }
+.karten { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; padding: 0 16px; list-style: none; }
+.karte { display: block; }
+.karte .foto { position: relative; border-radius: 18px; overflow: hidden; }
+.karte .foto img { aspect-ratio: 1; object-fit: cover; }
+.karte .zeit { position: absolute; left: 8px; bottom: 8px; background: #fff; border-radius: 99px; padding: 3px 11px; font-size: 14px; font-weight: 600; }
+.karte h2 { font-size: 19px; margin: 10px 2px 7px; }
+.karte:active { opacity: .75; }
+.anikas { display: flex; gap: 3px; padding: 0 2px; }
+.anikas img { width: 25px; height: 25px; }
+.anikas .aus { filter: grayscale(1); opacity: .28; }
+
+/* Rezept */
+.titelbild { position: relative; }
+.titelbild > img { aspect-ratio: 1 / 1; object-fit: cover; }
+.zurueck { position: absolute; top: calc(14px + var(--oben)); left: 14px; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.zurueck svg { width: 22px; }
+.streifen { height: 14px; background: repeating-linear-gradient(90deg, var(--rot) 0 5%, #fff 5% 10%); }
+.info { padding: 22px 20px 26px; }
+.info h1 { font-size: 34px; color: var(--rot); }
+.werte { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-weight: 600; }
+.werte .anikas img { width: 32px; height: 32px; }
+.video { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; min-height: 50px; border-radius: 14px; background: var(--rot); color: #fff; font-weight: 600; }
+.zutaten { background: var(--rosa); padding: 24px 20px 20px; }
+.zutaten h2, .schritte h2 { font-size: 25px; }
+.zutaten p { margin: 3px 0 10px; }
+.zutaten ul { list-style: none; padding: 0; }
+.zutaten li + li { border-top: 1px solid rgba(90, 18, 48, .16); }
+.zutaten label { display: grid; grid-template-columns: 26px 88px 1fr; gap: 10px; align-items: center; min-height: 46px; padding: 6px 0; cursor: pointer; }
+.zutaten input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--rot); border-radius: 7px; background: #fff; }
+.zutaten input:checked { background: var(--rot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.zutaten b { font-weight: 700; }
+.zutaten label:has(:checked) :is(b, span) { text-decoration: line-through; opacity: .55; }
+.schritte { padding: 30px 0 0; }
+.schritte h2 { padding: 0 20px 16px; }
+.schritte ol { list-style: none; padding: 0; }
+.schritte li { padding: 0 16px 30px; }
+.schritte li img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.schritte li div { display: flex; gap: 14px; padding: 13px 4px 0; }
+.schritte li strong { font: 400 34px/1 Caprasimo, Georgia, serif; color: var(--rot); min-width: 24px; }
+.schritte li p { font-size: 19px; line-height: 1.38; }
+.ende { text-align: center; padding: 4px 20px 0; }
+.ende img { width: 92px; margin: 0 auto 10px; }
+.ende p { font: 400 25px/1.2 Caprasimo, Georgia, serif; color: var(--rot); }
+.ende a { display: inline-block; margin-top: 10px; padding: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Hinweis zum Installieren, nur in Safari auf dem iPhone */
+.hinweis { margin: 34px 16px 0; padding: 16px 18px; background: var(--rosa); border-radius: 16px; font-size: 16px; }
+.hinweis button { display: block; margin-top: 6px; padding: 8px 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
