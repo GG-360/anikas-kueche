@@ -1,8 +1,9 @@
 // Speichert alles auf dem iPhone, damit die App auch ohne Internet läuft.
-// Ändert sich rezepte.js, lädt das iPhone automatisch alles neu.
-importScripts("rezepte.js");
+// Ändert sich rezepte.js oder startbilder.js, lädt das iPhone automatisch alles neu.
+importScripts("rezepte.js", "startbilder.js");
 const CACHE = "anikas-kueche";
-const DATEIEN = ["./", "style.css", "app.js", "rezepte.js", "caprasimo.woff2", "anika.png", "icon-180.png", "manifest.webmanifest",
+const DATEIEN = ["./", "style.css", "app.js", "rezepte.js", "caprasimo.woff2", "anika.png", "icon-180.png", "manifest.webmanifest", "start.js", "startbilder.js",
+  ...Array.from({ length: STARTBILDER.anzahl }, (_, i) => `bilder/start/${String(i + 1).padStart(2, "0")}.bin`),
   ...REZEPTE.flatMap((r) => [r.bild, ...r.schritte.map((s) => s[0])])];
 
 self.addEventListener("install", (e) => {

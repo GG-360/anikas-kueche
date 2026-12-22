@@ -1,8 +1,7 @@
 {
-  "name": "Anikas einfache Küche",
-  "short_name": "Anikas Küche",
+  "name": "Joulidoo",
+  "short_name": "Joulidoo",
   "lang": "de",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFF1F2",

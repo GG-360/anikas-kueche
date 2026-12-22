@@ -11,7 +11,7 @@ function menue() {
   const zeigeHinweis = iphone && !navigator.standalone && !localStorage.getItem("hinweis-weg");
   return `
     <div class="schatten"><div class="markise"></div></div>
-    <header class="kopf"><img src="anika.png" alt=""><h1>Anikas einfache Küche</h1></header>
+    <header class="kopf"><img src="anika.png" alt=""><h1>Joulidoo</h1></header>
     <ul class="karten">${REZEPTE.map((r) => `
       <li><a class="karte" href="#${esc(r.id)}">
         <div class="foto"><img src="${esc(r.bild)}" alt=""><span class="zeit">${r.minuten} Min.</span></div>
@@ -52,7 +52,7 @@ function zeige() {
   if (r && imMenue) menuePosition = letztePosition;
   imMenue = !r;
   app.innerHTML = r ? rezept(r) : menue();
-  document.title = r ? r.titel : "Anikas einfache Küche";
+  document.title = r ? r.titel : "Joulidoo";
   scrollTo(0, r ? 0 : menuePosition);
   document.getElementById("weg")?.addEventListener("click", (e) => {
     localStorage.setItem("hinweis-weg", "1");
